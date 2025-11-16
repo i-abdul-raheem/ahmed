@@ -1,0 +1,87 @@
+@startuml SpareBB
+skinparam classAttributeIconSize 0
+
+class Accommodation {
+  - String id
+  - String title
+  - int capacity
+  - double nightlyRate
+  - List<Facility> facilities
+  - User bookedBy
+  + boolean book(User)
+  + boolean release(User)
+  + boolean isAvailable()
+  + String listing()
+  + String type()
+}
+
+class Flat {
+  - int floorNumber
+  - boolean hasBalcony
+  - String neighbourhood
+  + type()
+  + listing()
+}
+
+class HotelRoom {
+  - String bedType
+  - boolean breakfastIncluded
+  - int starRating
+  + type()
+  + listing()
+}
+
+class Villa {
+  - int bedroomCount
+  - boolean hasPool
+  - String view
+  + type()
+  + listing()
+}
+
+class Facility {
+  - String name
+  - String description
+  - boolean shared
+  + toString()
+}
+
+class User {
+  - String id
+  - String name
+  - int loyaltyPoints
+  - int bookingsMade
+  + addPoints(int)
+  + incrementBookings()
+}
+
+class BookingManager {
+  - Map<String, Accommodation> inventory
+  - Map<String, User> users
+  + static instance()
+  + registerAccommodation(Accommodation)
+  + registerUser(User)
+  + BookingResult book(String, String)
+  + BookingResult release(String, String)
+}
+
+class DataProvider
+class BookingPersistence
+class FileBookingPersistence
+class ConsoleDemo
+class GuiApp
+
+Accommodation <|-- Flat
+Accommodation <|-- HotelRoom
+Accommodation <|-- Villa
+Accommodation "1" o-- "*" Facility
+BookingManager "1" *-- "*" Accommodation
+BookingManager "1" *-- "*" User
+GuiApp --> BookingManager
+ConsoleDemo --> BookingManager
+DataProvider --> Accommodation
+DataProvider --> User
+BookingManager --> BookingPersistence
+FileBookingPersistence ..|> BookingPersistence
+
+@enduml
